@@ -1,0 +1,11 @@
+{
+  "name": "blockchain",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "@types/node": "^22.19.15",
+    "dotenv": "^17.3.1",
+    "hardhat": "^2.22.3",
+    "typescript": "~5.8.0"
+  }
+}

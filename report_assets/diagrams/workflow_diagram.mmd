@@ -1,0 +1,10 @@
+flowchart LR
+    A[Raw KYC Records] --> B[Cleaning & Normalization]
+    B --> C[Feature Computation]
+    C --> D[IsolationForest Ensemble]
+    C --> E[Symbolic Rule Evaluation]
+    D --> F[Risk Fusion]
+    E --> F
+    F --> G[Suspicious Label + Reasons]
+    G --> H[Merkle Root + Proofs]
+    H --> I[Dashboard & Auditor Review]

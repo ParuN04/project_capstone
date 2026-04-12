@@ -1,0 +1,6 @@
+Approach,Detection_Quality,Explainability,Operational_Readiness,Integrity_Verifiability,KYC_Domain_Fit,End_to_End_Coverage
+UANSA (This Project),5.0,5.0,4.0,5.0,5.0,5.0
+Cross-Regulatory Neuro-Symbolic Audit [1],4.0,4.0,3.0,4.0,4.0,3.0
+Blockchain Public Auditing + DRL [2],2.5,3.0,2.5,5.0,2.0,3.5
+CloudAnoAgent [4],5.0,4.5,4.0,2.0,3.5,2.5
+ATA Trustworthy Agents [8],3.5,4.5,3.0,2.0,4.0,2.0

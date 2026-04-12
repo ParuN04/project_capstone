@@ -1,0 +1,5 @@
+Class,Count,Description
+TP,68,Correctly flagged anomalous users
+TN,9904,Correctly flagged normal users
+FP,4,False alarms
+FN,24,Missed anomalies
