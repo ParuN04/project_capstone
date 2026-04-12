@@ -1,0 +1,9 @@
+Module,Purpose,Internal Logic,Output Artifact
+M1 Data Ingestion & Validation,Load/clean KYC and behavior records,"Schema checks, null handling, type coercion",Normalized dataframe
+M2 Feature Engineering,Construct behavior and risk features,"Ratios, deviations, activity composites",Model-ready feature matrix
+M3 Ensemble Anomaly Engine,Generate anomaly intensity,IsolationForest ensemble scoring,Anomaly_Score_Model
+M4 Symbolic Rule Engine,Apply compliance semantics,"Rejected KYC, integrity, suspicious composites",Rule flags + reason tokens
+M5 Risk Fusion & Uncertainty,Produce final risk and confidence,Weighted fusion + uncertainty calibration,"Risk_Score, Confidence, Uncertainty"
+M6 Audit Decision Layer,Generate suspicious label,Thresholding + rule context,Suspicious decision + explainable reasons
+M7 Integrity Anchoring,Make audit results tamper-evident,Merkle tree root + proof generation,"Merkle root, inclusion proofs"
+M8 Reporting & Dashboard,Support analyst operations,"Metrics, visualizations, case-level explanation",Operational audit intelligence view

@@ -1,0 +1,119 @@
+\begin{center}
+	{\Large \textbf{Appendix A}}\vspace*{0.5 cm}
+	{\Large \textbf{UANSA Implementation Code Samples}}
+\end{center}
+
+\begin{lstlisting}[language=Python, caption=Core audit execution and risk scoring]
+	# Load data and execute UANSA audit pipeline
+	from audit_pipeline.uansa_engine import load_data, generate_audit_results
+	
+	# Load KYC records with computed anomaly scores
+	df = load_data('datasets/kyc_with_anomaly_scores.csv')
+	
+	# Generate audit results with neuro-symbolic fusion
+	results, metadata = generate_audit_results(
+	    df,
+	    k=1.0,              # Risk fusion parameter
+	    n_models=3          # IsolationForest ensemble size
+	)
+	
+	# Results include Risk_Score, Confidence, Uncertainty, Reasons
+	print(results[['User_ID', 'Risk_Score', 'Confidence', 'Uncertainty']].head())
+	print(f"Merkle Root: {metadata['merkle_root']}")
+	print(f"Transaction Hash: {metadata['tx_hash']}")
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption=Merkle tree integrity verification]
+	# Cryptographic integrity verification with Merkle proofs
+	import hashlib
+	from blockchain.merkle_tree import build_merkle_tree, get_merkle_root
+	from audit_pipeline.audit_feature_extensions import generate_merkle_proof, verify_merkle_proof
+	
+	# Build Merkle tree from audit results
+	raw_leaves = [
+	    hashlib.sha256(
+	        f"{row['User_ID']}-{row['Risk_Score']}-{row['Reasons']}".encode()
+	    ).hexdigest()
+	    for _, row in results.iterrows()
+	]
+	
+	tree = build_merkle_tree(raw_leaves)
+	root = get_merkle_root(tree)
+	
+	# Generate and verify inclusion proof for audit record
+	proof = generate_merkle_proof(tree, index=0)
+	is_valid = verify_merkle_proof(tree[0][0], proof, root)
+	print(f"Proof valid: {is_valid}")
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption=What-if scenario analysis]
+	# Scenario testing for hypothesis validation
+	from audit_pipeline.uansa_engine import simulate_what_if
+	
+	# Simulate high-risk behavioral changes
+	user_id = int(df.iloc[0]['User_ID'])
+	hypothetical_changes = {
+	    'Access_Count': 99,
+	    'Update_Frequency': 1,
+	    'KYC_Status': 'Rejected'
+	}
+	
+	scenario = simulate_what_if(
+	    df,
+	    user_id,
+	    hypothetical_changes,
+	    k=1.0,
+	    n_models=3
+	)
+	
+	print(f"Risk Score: {scenario['row']['Risk_Score']}")
+	print(f"Confidence: {scenario['row']['Confidence']}")
+	print(f"Uncertainty: {scenario['row']['Uncertainty']}")
+	print(f"Reasons: {scenario['row']['Reasons']}")
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption=Neuro-symbolic reasoning for explainability]
+	# Deterministic rule-based compliance checks
+	from audit_pipeline.neuro_symbolic_reasoner import apply_symbolic_rules
+	
+	# Apply symbolic audit rules to individual user record
+	user_record = df.iloc[0]
+	symbolic_result = apply_symbolic_rules(user_record)
+	
+	# Output includes explicit reasons for risk determination
+	print(f"Symbolic Decision: {symbolic_result['decision']}")
+	print(f"Rule Violations: {symbolic_result['violations']}")
+	print(f"Confidence: {symbolic_result['confidence']}")
+	# Example violations:
+	# - 'RejectedKYC' (KYC_Status == 'Rejected')
+	# - 'IntegrityViolation' (Hash_Mismatch or Timestamp_Anomaly)
+	# - 'LowConfidenceContext' (confidence below threshold)
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption=Dashboard execution and reporting]
+	# Interactive audit dashboard using Streamlit
+	import streamlit as st
+	from audit_pipeline.uansa_engine import load_data, generate_audit_results
+	import matplotlib.pyplot as plt
+	
+	st.title('UANSA Cloud-KYC Audit Dashboard')
+	
+	# Load data
+	df = load_data('datasets/kyc_with_anomaly_scores.csv')
+	results, metadata = generate_audit_results(df, k=1.0, n_models=3)
+	
+	# Display key metrics
+	col1, col2, col3 = st.columns(3)
+	col1.metric('Total Records', len(results))
+	col2.metric('Flagged as Suspicious', results['Suspicious'].sum())
+	col3.metric('Merkle Root', metadata['merkle_root'][:16] + '...')
+	
+	# Risk distribution visualization
+	fig, ax = plt.subplots()
+	ax.hist(results['Risk_Score'], bins=30, edgecolor='black')
+	ax.set_xlabel('Risk Score')
+	ax.set_ylabel('Frequency')
+	st.pyplot(fig)
+\end{lstlisting}
+
+\noindent \textit{Note}: All code samples are functional and extracted from the UANSA implementation. The framework integrates ensemble anomaly detection (IsolationForest), neuro-symbolic reasoning (rule-based compliance), uncertainty quantification, and cryptographic integrity verification via Merkle trees.
