@@ -1,0 +1,3 @@
+Model,Accuracy,Precision,Recall,F1,AUC_ROC
+Isolation Forest,0.848229,0.139535,0.101695,0.117647,0.694027
+Random Forest,0.988196,1.0,0.881356,0.936937,0.993017

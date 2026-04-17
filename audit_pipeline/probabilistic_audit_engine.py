@@ -1,28 +1,23 @@
 import pandas as pd
-import numpy as np
 
-logs = pd.read_csv("datasets/cloud_logs_with_anomaly.csv")
-kyc = pd.read_csv("datasets/kyc_records.csv")
-
-# combine signals
-users = pd.merge(logs, kyc, on="User_ID", how="inner")
+users = pd.read_csv("datasets/kyc_openstack_with_anomaly_scores.csv")
 
 def compute_tampering_score(row):
 
     score = 0
 
     # ML anomaly signal
-    if row["anomaly"] == -1:
+    if float(row.get("Cloud_Anomaly_Score", row.get("Anomaly_Score", 0.0))) > 0.5:
         score += 0.4
 
     # symbolic signals
-    if row["Hash_Mismatch"] == 1:
+    if int(row.get("Has_Exception", 0)) == 1:
         score += 0.3
 
     if row["Integrity_Flag"] == 1:
         score += 0.2
 
-    if row["Role_Mismatch"] == 1:
+    if int(row.get("Has_Auth", 0)) == 1:
         score += 0.2
 
     if row["Update_Frequency"] > 5:

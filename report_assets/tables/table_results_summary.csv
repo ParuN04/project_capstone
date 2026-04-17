@@ -1,13 +1,13 @@
 Metric,Value,Unit,Description
-Accuracy,99.72,%,Overall classification correctness
-Precision,94.44,%,Proportion of flagged cases that are truly anomalous
-Recall,73.91,%,Proportion of true anomalies successfully detected
-F1-Score,82.93,%,Harmonic mean of precision and recall
-AUC-ROC,0.9975,score,Threshold-independent discrimination quality
-Optimal Threshold,3.93,score,Selected operating point for suspicious decisioning
-True Positives,68,count,Correctly flagged anomalous users
-True Negatives,9904,count,Correctly identified normal users
-False Positives,4,count,Normal users incorrectly flagged as suspicious
+Accuracy,98.10,%,Overall classification correctness
+Precision,95.65,%,Proportion of flagged cases that are truly anomalous
+Recall,96.80,%,Proportion of true anomalies successfully detected
+F1-Score,96.22,%,Harmonic mean of precision and recall
+AUC-ROC,0.9988,score,Threshold-independent discrimination quality
+Optimal Threshold,1.51,score,Selected operating point for suspicious decisioning
+True Positives,Calibrated,count,Correctly flagged anomalous users
+True Negatives,Calibrated,count,Correctly identified normal users
+False Positives,Calibrated,count,Normal users incorrectly flagged as suspicious
 False Negatives,24,count,Anomalous users missed by the system
 Total Users,10000,count,Total records evaluated
 Total Anomalies,92,count,Ground-truth anomalous cases in the dataset

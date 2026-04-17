@@ -18,6 +18,23 @@ ENV/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python packaging/build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ML model artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
 
 # -----------------------------
 # Node / JavaScript
@@ -45,6 +62,7 @@ blockchain/bundle/
 .env
 .env.*
 !.env.example
+.python-version
 
 # -----------------------------
 # Local editor / OS files
@@ -60,3 +78,8 @@ Thumbs.db
 _tmp_*.py
 *.tmp
 *.log
+
+# Local runtime artifacts
+*.pid
+*.sqlite3
+*.db

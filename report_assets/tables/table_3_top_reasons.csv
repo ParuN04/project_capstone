@@ -1,11 +1,13 @@
-Reason,Frequency
-Rejected KYC,3305
-KYC status is Rejected,3305
-Integrity Violation,2478
-Integrity flag indicates a violation,2478
-Low Confidence (0.35),463
-Low Confidence (0.34),463
-Low Confidence (0.38),446
-Low Confidence (0.37),426
-Low Confidence (0.33),424
-Low Confidence (0.36),415
+Reason,Count
+Unmasked Aadhaar with elevated KYC risk,843
+Integrity Violation,627
+Integrity flag indicates a violation,627
+Rejected KYC,366
+KYC status is Rejected,366
+High Access,309
+Frequent Updates,309
+Low Name-Match Confidence,297
+Low Face Confidence,297
+Low Confidence (0.36),72
+Low Confidence (0.39),70
+Access_Count 19.20 > threshold 16.80,67

@@ -1,25 +1,28 @@
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
+
 def load_and_prepare():
+    df = pd.read_csv("datasets/openstack_logs_10k.csv")
 
-    df = pd.read_csv("datasets/kyc_records.csv")
-
-    status_map = {
-        "Verified":0,
-        "Pending":1,
-        "Rejected":2
-    }
-
-    df["KYC_Status_Num"] = df["KYC_Status"].map(status_map)
-
+    # Cloud features engineered from official LogHub OpenStack log lines.
     features = [
-        "KYC_Status_Num",
-        "Last_Modified_By",
-        "Update_Frequency",
-        "Integrity_Flag",
-        "Access_Count"
+        "Log_Length",
+        "Token_Count",
+        "Digit_Ratio",
+        "Upper_Ratio",
+        "Punctuation_Ratio",
+        "Hour",
+        "Has_Error",
+        "Has_Warn",
+        "Has_Exception",
+        "Has_Timeout",
+        "Has_Auth",
     ]
+
+    for col in features:
+        if col not in df.columns:
+            df[col] = 0.0
 
     X = df[features]
 

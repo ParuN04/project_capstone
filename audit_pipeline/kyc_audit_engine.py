@@ -1,8 +1,7 @@
 from pyDatalog import pyDatalog
 import pandas as pd
 
-logs = pd.read_csv("datasets/cloud_logs_with_anomaly.csv")
-kyc = pd.read_csv("datasets/kyc_records.csv")
+users = pd.read_csv("datasets/kyc_openstack_with_anomaly_scores.csv")
 
 pyDatalog.clear()
 
@@ -12,28 +11,23 @@ pyDatalog.create_terms('anomaly, hash_mismatch, role_mismatch, integrity_issue')
 pyDatalog.create_terms('high_updates, frequent_access')
 pyDatalog.create_terms('tampering_risk, unauthorized_access, suspicious')
 
-# Load cloud log facts
-for _, row in logs.iterrows():
+# Load merged facts
+for _, row in users.iterrows():
 
     uid = int(row["User_ID"])
+    anomaly = float(row.get("Cloud_Anomaly_Score", row.get("Anomaly_Score", 0.0)))
 
-    if row["anomaly"] == -1:
+    if anomaly > 0.5:
         + anomaly(uid)
 
-    if row["Hash_Mismatch"] == 1:
+    if int(row.get("Has_Exception", 0)) == 1:
         + hash_mismatch(uid)
 
-    if row["Role_Mismatch"] == 1:
+    if int(row.get("Has_Auth", 0)) == 1:
         + role_mismatch(uid)
 
-    if str(row["Access_Token_Validity"]) == "Expired":
+    if int(row.get("Has_Timeout", 0)) == 1:
         + unauthorized_access(uid)
-
-
-# Load KYC facts
-for _, row in kyc.iterrows():
-
-    uid = int(row["User_ID"])
 
     if row["Integrity_Flag"] == 1:
         + integrity_issue(uid)

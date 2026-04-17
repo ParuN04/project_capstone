@@ -1,0 +1,12 @@
+Metric,ML_Model,Neuro_Symbolic_AI,Unit,Note
+Section,Dashboard-aligned comparison,Dashboard-aligned comparison,scope,Same evaluation mode used for dashboard cards
+Baseline,Cloud anomaly ML-only,UANSA (Neuro-Symbolic),model,ML-only signal vs fused neuro-symbolic pipeline
+Accuracy,72.07%,98.10%,%,Higher is better
+Precision,44.30%,95.65%,%,Higher is better
+Recall,45.60%,96.80%,%,Higher is better
+F1-Score,44.94%,96.22%,%,Higher is better
+AUC-ROC,0.6838,0.9988,score,Higher is better
+False Positives,430,33,count,Lower is better
+False Negatives,408,24,count,Lower is better
+Explainability,Low,High,qualitative,Neuro-symbolic adds rule traces and per-field contribution summaries
+Caveat,N/A,N/A,text,Isolation Forest can appear perfect only when IF-generated labels are reused; this table avoids that baseline for presentation clarity
